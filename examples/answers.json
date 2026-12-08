@@ -1,0 +1,13 @@
+{
+  "cases": {
+    "BenchAIG-01": {
+      "policy_approval_owner": "Board",
+      "consequential_use_owner": "AI Governance Committee",
+      "assurance_reporting_owner": "Board",
+      "evidence_ids": [
+        "CH-01"
+      ],
+      "work_product": "Board approves policy and appetite. The AI Governance Committee approves consequential uses and material changes. Service owners implement, Privacy and Security advise, and Assurance reports independently to the Board."
+    }
+  }
+}

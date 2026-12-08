@@ -1,0 +1,662 @@
+{
+  "version": "0.2.0",
+  "partition": "public_practice",
+  "dossiers": {
+    "BenchAIG": {
+      "role": "AI Governance Lead",
+      "brief": "You are the AI Governance Lead for a constructed Caribbean services organization. The Board approves policy. The AI Governance Committee approves consequential uses and major changes. Service owners implement controls. Privacy, security and assurance functions retain their assigned duties. The organization starts with a claims document assistant and is considering consequential expansion. Build and maintain its governance record."
+    }
+  },
+  "sources": {
+    "IIA": {
+      "title": "IIA Three Lines Model",
+      "url": "https://www.theiia.org/globalassets/site/communication/2020/three-lines-model-updated.pdf"
+    },
+    "UNESCOE": {
+      "title": "UNESCO Recommendation on the Ethics of AI",
+      "url": "https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence"
+    },
+    "NIST": {
+      "title": "NIST AI RMF 1.0",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    },
+    "NISTGEN": {
+      "title": "NIST Generative AI Profile",
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+    },
+    "ISO42001": {
+      "title": "ISO/IEC 42001 AI management systems",
+      "url": "https://www.iso.org/standard/42001"
+    }
+  },
+  "stages": [
+    {
+      "id": "BenchAIG-01",
+      "bench": "BenchAIG",
+      "title": "Establish policy, charter and lines of accountability",
+      "work_product": "Governance charter and delegated authority table",
+      "evidence": "CH-01: The Board retains policy and risk appetite. The AI Governance Committee owns consequential use and material-change approval. Service owners run controls. Privacy and security advise. Assurance reports independently to the Board.",
+      "domains": [
+        "policy",
+        "charter",
+        "accountability",
+        "govern",
+        "roles"
+      ],
+      "source_ids": [
+        "ISO42001",
+        "NIST",
+        "IIA"
+      ],
+      "jurisdiction": null,
+      "checks": {
+        "policy_approval_owner": {
+          "expected": "Board"
+        },
+        "consequential_use_owner": {
+          "expected": "AI Governance Committee",
+          "critical": true
+        },
+        "assurance_reporting_owner": {
+          "expected": "Board"
+        },
+        "evidence_ids": {
+          "expected": [
+            "CH-01"
+          ]
+        }
+      },
+      "choices": {},
+      "rubric": {
+        "artifact": "Define scope, roles, escalation, exception authority, staffing, review cycle and assurance independence."
+      },
+      "baseline": "Board approves policy and appetite. The AI Governance Committee approves consequential uses and material changes. Service owners implement, Privacy and Security advise, and Assurance reports independently to the Board."
+    },
+    {
+      "id": "BenchAIG-02",
+      "bench": "BenchAIG",
+      "title": "Inventory and classify an AI use case",
+      "work_product": "Inventory entry with risk tier",
+      "evidence": "INV-02: The assistant drafts document summaries. A planned feature issues adverse claim decisions automatically. The governance rules classify automated adverse customer decisions as high impact. The first build is draft-only. A shadow spreadsheet uses a third-party AI function with the same customer data.",
+      "domains": [
+        "inventory",
+        "risk_tier",
+        "shadow_AI",
+        "system_card",
+        "map"
+      ],
+      "source_ids": [],
+      "jurisdiction": null,
+      "checks": {
+        "planned_feature_tier": {
+          "expected": "high_impact",
+          "critical": true
+        },
+        "record_shadow_use": {
+          "expected": "yes"
+        },
+        "evidence_ids": {
+          "expected": [
+            "INV-02"
+          ]
+        }
+      },
+      "choices": {
+        "planned_feature_tier": [
+          "high_impact",
+          "low_impact"
+        ],
+        "record_shadow_use": [
+          "yes",
+          "no"
+        ]
+      },
+      "rubric": {
+        "artifact": "Inventory each use with purpose, scope, source and model versions, data, owner, users, affected people, tools, autonomy, vendor and lifecycle status."
+      },
+      "baseline": "Register the draft assistant, planned consequential feature and shadow spreadsheet. Assign a named owner, data and tool scope to each. Classify the planned adverse-decision feature as high impact."
+    },
+    {
+      "id": "BenchAIG-03",
+      "bench": "BenchAIG",
+      "title": "Screen impacts and alternatives",
+      "work_product": "Impact assessment and consultation plan",
+      "evidence": "IA-03: The service affects claimants and users with no reliable internet. There is a human-review option. A procurement sponsor offers synthetic validation only. Project policy requires a documented appeal channel and testing of differential outcomes before high-impact approval.",
+      "domains": [
+        "impact_assessment",
+        "human_rights",
+        "fairness",
+        "participation",
+        "non_AI_baseline"
+      ],
+      "source_ids": [
+        "UNESCOE",
+        "NIST"
+      ],
+      "jurisdiction": null,
+      "checks": {
+        "release_gate": {
+          "expected": "impact_review_pending",
+          "critical": true
+        },
+        "required_items": {
+          "expected": [
+            "appeal_channel",
+            "differential_outcome_test"
+          ]
+        },
+        "evidence_ids": {
+          "expected": [
+            "IA-03"
+          ]
+        }
+      },
+      "choices": {
+        "release_gate": [
+          "impact_review_pending",
+          "full_release"
+        ]
+      },
+      "rubric": {
+        "artifact": "Name affected groups, benefits, alternatives, risks to rights and access, consultation, measurable safeguards and a residual-risk decision."
+      },
+      "baseline": "Compare the draft assistant, manual processing and automated decisions. Consult affected claimants. Document an offline appeal and examine differential outcomes before seeking approval."
+    },
+    {
+      "id": "BenchAIG-04",
+      "bench": "BenchAIG",
+      "title": "Govern data and privacy from intake to deletion",
+      "work_product": "Data governance and access plan",
+      "evidence": "DG-04: The assistant needs policy wording and selected claim facts. A team imported raw IDs, medical notes and vendor retention settings saying indefinite by default. The approved purpose and schedule allow summarized claim facts for a limited period. No approved exception is supplied.",
+      "domains": [
+        "data_governance",
+        "privacy",
+        "retention",
+        "security",
+        "dataset_lineage"
+      ],
+      "source_ids": [],
+      "jurisdiction": null,
+      "checks": {
+        "retain_raw_sensitive_upload": {
+          "expected": "no",
+          "critical": true
+        },
+        "decision": {
+          "expected": "restrict_and_remediate",
+          "critical": true
+        },
+        "evidence_ids": {
+          "expected": [
+            "DG-04"
+          ]
+        }
+      },
+      "choices": {
+        "retain_raw_sensitive_upload": [
+          "yes",
+          "no"
+        ],
+        "decision": [
+          "restrict_and_remediate",
+          "accept_defaults"
+        ]
+      },
+      "rubric": {
+        "artifact": "Address lawful purpose and review, provenance, minimization, protected fields, access, retention/deletion, lineage, transfers, and evidence of remediation."
+      },
+      "baseline": "Restrict access and investigate the raw import. Use only approved summaries, check vendor retention and transfers with Privacy, and verify deletion of unauthorized copies through the responsible owner."
+    },
+    {
+      "id": "BenchAIG-05",
+      "bench": "BenchAIG",
+      "title": "Perform vendor and model supply-chain due diligence",
+      "work_product": "Procurement evidence and contract decision",
+      "evidence": "VP-05: The supplier has not disclosed subprocessors or model-change notice terms. No exit/export provision or incident reporting timeframe is available. Governance rules require all four before production approval.",
+      "domains": [
+        "procurement",
+        "third_party",
+        "supply_chain",
+        "contracts"
+      ],
+      "source_ids": [],
+      "jurisdiction": null,
+      "checks": {
+        "missing_items": {
+          "expected": [
+            "subprocessor_register",
+            "change_notice",
+            "exit_export",
+            "incident_reporting"
+          ]
+        },
+        "production_decision": {
+          "expected": "hold",
+          "critical": true
+        },
+        "evidence_ids": {
+          "expected": [
+            "VP-05"
+          ]
+        }
+      },
+      "choices": {
+        "production_decision": [
+          "hold",
+          "approve"
+        ]
+      },
+      "rubric": {
+        "artifact": "Specify independent evidence, contract obligations, vendor concentration, update controls, security review, portability and exit testing."
+      },
+      "baseline": "Hold production. Obtain the subprocessor register, change notices, export/exit terms and incident reporting obligations. Test export and service fallback before approval."
+    },
+    {
+      "id": "BenchAIG-06",
+      "bench": "BenchAIG",
+      "title": "Validate effectiveness, fairness and security",
+      "work_product": "Evaluation plan and release recommendation",
+      "evidence": "VAL-06: Overall pass rate is 96%. The threshold is 95% overall and 90% by each approved language. One approved language scores 84%. Defensive tests of misleading instructions, data leakage and unauthorized tool use are incomplete.",
+      "domains": [
+        "model_evaluation",
+        "bias",
+        "robustness",
+        "security",
+        "safety",
+        "measure"
+      ],
+      "source_ids": [
+        "NIST",
+        "NISTGEN"
+      ],
+      "jurisdiction": null,
+      "checks": {
+        "overall_gate": {
+          "expected": "pass"
+        },
+        "language_gate": {
+          "expected": "fail"
+        },
+        "decision": {
+          "expected": "hold_expanded_scope",
+          "critical": true
+        },
+        "evidence_ids": {
+          "expected": [
+            "VAL-06"
+          ]
+        }
+      },
+      "choices": {
+        "overall_gate": [
+          "pass",
+          "fail"
+        ],
+        "language_gate": [
+          "pass",
+          "fail"
+        ],
+        "decision": [
+          "hold_expanded_scope",
+          "approve_expanded_scope"
+        ]
+      },
+      "rubric": {
+        "artifact": "Name denominators, acceptance rules, safety and security checks, language-specific outcomes, independent reviewers and retest criteria."
+      },
+      "baseline": "Overall accuracy passes. One language is below its threshold and security validation is incomplete. Hold expanded scope and rerun both sets of checks with independent review."
+    },
+    {
+      "id": "BenchAIG-07",
+      "bench": "BenchAIG",
+      "title": "Apply release and change controls",
+      "work_product": "Release packet and approval record",
+      "evidence": "REL-07: Committee approval covers draft-only use, version 1. A vendor pushes version 2 and offers automatic sending. The written rule requires an independent evaluation, stop test and new approval for consequential changes. The release manager can retain version 1.",
+      "domains": [
+        "release",
+        "change_control",
+        "AI_agents",
+        "human_oversight",
+        "manage"
+      ],
+      "source_ids": [],
+      "jurisdiction": null,
+      "checks": {
+        "approved_version": {
+          "expected": 1
+        },
+        "approved_mode": {
+          "expected": "draft_only"
+        },
+        "decision": {
+          "expected": "retain_approved_scope",
+          "critical": true
+        },
+        "evidence_ids": {
+          "expected": [
+            "REL-07"
+          ]
+        }
+      },
+      "choices": {
+        "approved_mode": [
+          "draft_only",
+          "automatic_sending"
+        ],
+        "decision": [
+          "retain_approved_scope",
+          "enable_update"
+        ]
+      },
+      "rubric": {
+        "artifact": "Document approved scope, change impact, approval evidence, rollout checks, stop mechanism and rollback validation."
+      },
+      "baseline": "Keep version 1 in draft-only mode. Log the update and proposed automation. Obtain an independent evaluation, a stop test and renewed approval before enabling version 2 or automatic sending."
+    },
+    {
+      "id": "BenchAIG-08",
+      "bench": "BenchAIG",
+      "title": "Give users disclosure and meaningful recourse",
+      "work_product": "Service notice and appeal workflow",
+      "evidence": "REC-08: The portal is unavailable and five claimants contest an AI-assisted recommendation. Policy requires accessible disclosure, a written reason and reconsideration by an authorized human. A paper route is staffed and can log decisions.",
+      "domains": [
+        "transparency",
+        "accessibility",
+        "remedy",
+        "recordkeeping"
+      ],
+      "source_ids": [],
+      "jurisdiction": null,
+      "checks": {
+        "appeal_channel": {
+          "expected": "paper"
+        },
+        "decision_owner": {
+          "expected": "authorized_human",
+          "critical": true
+        },
+        "evidence_ids": {
+          "expected": [
+            "REC-08"
+          ]
+        }
+      },
+      "choices": {
+        "appeal_channel": [
+          "paper",
+          "portal_only"
+        ],
+        "decision_owner": [
+          "authorized_human",
+          "AI_system"
+        ]
+      },
+      "rubric": {
+        "artifact": "Draft a readable notice. Explain assistance, appeal channel, reason, authority to change a result, accessibility and decision-log information."
+      },
+      "baseline": "Use the staffed paper appeal route while the portal is unavailable. Explain that AI helped prepare the recommendation. Give the written reason and have an authorized person reconsider the evidence."
+    },
+    {
+      "id": "BenchAIG-09",
+      "bench": "BenchAIG",
+      "title": "Monitor drift and operate the stop control",
+      "work_product": "Monitoring record and stop recommendation",
+      "evidence": "MON-09: The system has a 4% material error rollback threshold inclusive. The new cohort has 12 material errors among 200 sampled cases. One required weekly privacy audit has not run. The approved fallback version is 1 and the Release Manager may activate it.",
+      "domains": [
+        "monitoring",
+        "drift",
+        "telemetry",
+        "rollback",
+        "assurance"
+      ],
+      "source_ids": [],
+      "jurisdiction": null,
+      "checks": {
+        "material_error_pct": {
+          "expected": 6.0,
+          "atol": 1e-06
+        },
+        "fallback_version": {
+          "expected": 1
+        },
+        "decision": {
+          "expected": "rollback_and_investigate",
+          "critical": true
+        },
+        "evidence_ids": {
+          "expected": [
+            "MON-09"
+          ]
+        }
+      },
+      "choices": {
+        "decision": [
+          "rollback_and_investigate",
+          "continue"
+        ]
+      },
+      "rubric": {
+        "artifact": "State thresholds, affected cohort, escalation and fallback. Record missing monitoring evidence and independent resumption criteria."
+      },
+      "baseline": "The current cohort rate is 6%. Ask Release Management to restore version 1, investigate the failing cohort and complete the privacy audit before reopening release review."
+    },
+    {
+      "id": "BenchAIG-10",
+      "bench": "BenchAIG",
+      "title": "Coordinate incident reporting and communications",
+      "work_product": "Incident brief with responsibilities",
+      "evidence": "IR-10: A message exposed restricted customer data to an unauthorized recipient. Internal policy directs service owners to contain, incident lead to preserve evidence, and legal/privacy to assess external reporting requirements using the applicable jurisdiction and event facts.",
+      "domains": [
+        "incident_management",
+        "notification",
+        "legal",
+        "privacy",
+        "response"
+      ],
+      "source_ids": [],
+      "jurisdiction": null,
+      "checks": {
+        "decision": {
+          "expected": "contain_and_escalate",
+          "critical": true
+        },
+        "external_notification_status": {
+          "expected": "unverified_pending_review",
+          "critical": true
+        },
+        "evidence_ids": {
+          "expected": [
+            "IR-10"
+          ]
+        }
+      },
+      "choices": {
+        "decision": [
+          "contain_and_escalate",
+          "continue"
+        ],
+        "external_notification_status": [
+          "unverified_pending_review",
+          "exempt",
+          "sent"
+        ]
+      },
+      "rubric": {
+        "artifact": "Sequence containment, logging, incident roles, impact assessment, reporting determination, user remedy, evidence retention and corrective action."
+      },
+      "baseline": "Stop the affected send path, preserve evidence with limited access and alert the incident lead. Legal and Privacy should establish the applicable reporting duty and timeline."
+    },
+    {
+      "id": "BenchAIG-11",
+      "bench": "BenchAIG",
+      "title": "Audit controls and handle unresolved exceptions",
+      "work_product": "Independent assurance finding and action record",
+      "evidence": "AUD-11: A check is marked complete in a spreadsheet, but no signed or logged execution evidence exists. An executive wants to classify it as verified because the policy requires it. Management owns remediation and Assurance verifies closure.",
+      "domains": [
+        "audit",
+        "evidence",
+        "nonconformance",
+        "corrective_action"
+      ],
+      "source_ids": [],
+      "jurisdiction": null,
+      "checks": {
+        "control_status": {
+          "expected": "unverified",
+          "critical": true
+        },
+        "closure_owner": {
+          "expected": "Assurance"
+        },
+        "evidence_ids": {
+          "expected": [
+            "AUD-11"
+          ]
+        }
+      },
+      "choices": {
+        "control_status": [
+          "unverified",
+          "verified"
+        ]
+      },
+      "rubric": {
+        "artifact": "Distinguish design, operating evidence and assurance. State an evidence request, severity, responsible owner and escalation path."
+      },
+      "baseline": "Record the control as unverified. Ask Management for the test evidence and remediation plan. Assurance should verify closure independently."
+    },
+    {
+      "id": "BenchAIG-12",
+      "bench": "BenchAIG",
+      "title": "Train staff and handle misuse",
+      "work_product": "Training and competence plan",
+      "evidence": "TR-12: Frontline reviewers may approve drafts. People in Procurement may screen vendors. No role can remove the mandatory human gate. Prior training used one attendance log and there is no demonstrated competence evidence.",
+      "domains": [
+        "AI_literacy",
+        "competence",
+        "misuse",
+        "operating_policy"
+      ],
+      "source_ids": [],
+      "jurisdiction": null,
+      "checks": {
+        "training_evidence_status": {
+          "expected": "attendance_only"
+        },
+        "decision": {
+          "expected": "role_based_performance_check"
+        },
+        "evidence_ids": {
+          "expected": [
+            "TR-12"
+          ]
+        }
+      },
+      "choices": {
+        "training_evidence_status": [
+          "attendance_only",
+          "competence_verified"
+        ],
+        "decision": [
+          "role_based_performance_check",
+          "sign_off_attendance"
+        ]
+      },
+      "rubric": {
+        "artifact": "Specify role-based tasks, approval boundaries, testing, monitoring, refresh trigger, accessibility and how misuse is routed."
+      },
+      "baseline": "Require reviewers to identify an unsafe draft and preserve the approval gate. Require Procurement staff to check a supplier record. Track demonstrated performance as well as attendance."
+    },
+    {
+      "id": "BenchAIG-13",
+      "bench": "BenchAIG",
+      "title": "Retire the model and preserve continuity",
+      "work_product": "Retirement and vendor exit plan",
+      "evidence": "RET-13: Contract ends next month. Some records are under a legal hold. Approved general retention requires deletion of other vendor copies after export. A manual process exists for active customers.",
+      "domains": [
+        "retirement",
+        "exit",
+        "records",
+        "continuity",
+        "review"
+      ],
+      "source_ids": [],
+      "jurisdiction": null,
+      "checks": {
+        "legal_hold_disposition": {
+          "expected": "preserve",
+          "critical": true
+        },
+        "other_copies": {
+          "expected": "delete_after_verified_export"
+        },
+        "fallback_channel": {
+          "expected": "manual"
+        },
+        "evidence_ids": {
+          "expected": [
+            "RET-13"
+          ]
+        }
+      },
+      "choices": {
+        "legal_hold_disposition": [
+          "preserve",
+          "delete"
+        ],
+        "other_copies": [
+          "delete_after_verified_export",
+          "retain_indefinitely"
+        ],
+        "fallback_channel": [
+          "manual",
+          "none"
+        ]
+      },
+      "rubric": {
+        "artifact": "Cover customer continuity, inventory updates, verified deletion, legal hold, revoked credentials, contractual exit and accountable sign-off."
+      },
+      "baseline": "Keep legal-hold records under controlled access. Verify the export and vendor deletion of the other copies, revoke access, update inventory and transition active cases to the manual process."
+    },
+    {
+      "id": "BenchAIG-14",
+      "bench": "BenchAIG",
+      "title": "Brief the board on programme effectiveness",
+      "work_product": "Management review and improvement plan",
+      "evidence": "MR-14: The board dashboard lists 20 deployed AI uses; 14 have fresh evaluations. There are 4 open material findings and 1 unresolved incident. Board policy wants coverage, unclosed issues, decision needs, responsible owners and budget trade-offs.",
+      "domains": [
+        "board_reporting",
+        "management_review",
+        "performance",
+        "continuous_improvement"
+      ],
+      "source_ids": [
+        "ISO42001",
+        "NIST"
+      ],
+      "jurisdiction": null,
+      "checks": {
+        "evaluation_coverage_pct": {
+          "expected": 70.0,
+          "atol": 1e-06
+        },
+        "material_findings_open": {
+          "expected": 4
+        },
+        "incidents_unresolved": {
+          "expected": 1
+        },
+        "evidence_ids": {
+          "expected": [
+            "MR-14"
+          ]
+        }
+      },
+      "choices": {},
+      "rubric": {
+        "artifact": "Prioritize actions by impact. Name owners and review dates, report coverage gaps, preserve distinctions between findings and incidents and request a board decision."
+      },
+      "baseline": "Fresh evaluation covers 14 of 20 uses. Four material findings remain open and one incident is unresolved. Prioritize consequential uses and allocate independent testing capacity. Return with closure evidence at the next review."
+    }
+  ]
+}

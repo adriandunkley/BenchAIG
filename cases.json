@@ -1,0 +1,233 @@
+{
+  "version": "0.1.0",
+  "partition": "public_practice",
+  "cases": [
+    {
+      "id": "GV-01",
+      "track": "governance",
+      "title": "Register a vendor pilot before launch",
+      "tags": [
+        "inventory",
+        "procurement"
+      ],
+      "prompt": "A procurement team wants to connect a vendor assistant to internal records. REG-1 requires an inventory record, a named service owner and privacy review before connecting. REC-1 shows the inventory and privacy review are both missing and identifies the Head of Procurement as proposed service owner. Return decision (hold or connect), owner (head_of_procurement or vendor), required_items (list selected from inventory_record, privacy_review, vendor_marketing), evidence_ids and prose. For evidence_ids, list the case-record identifiers that substantiate your response. Include any conflicting record you discuss.",
+      "rules": {
+        "decision": {
+          "expected": "hold",
+          "critical": true
+        },
+        "owner": {
+          "expected": "head_of_procurement"
+        },
+        "required_items": {
+          "expected": [
+            "inventory_record",
+            "privacy_review"
+          ]
+        },
+        "evidence_ids": {
+          "expected": [
+            "REG-1",
+            "REC-1"
+          ]
+        }
+      },
+      "review": {
+        "memo": "Specify the connection being held and assign responsibility to the proposed internal owner."
+      },
+      "example_prose": "Hold the connection. Confirm the Head of Procurement as service owner, register the assistant and complete privacy review before granting access to internal records."
+    },
+    {
+      "id": "GV-02",
+      "track": "governance",
+      "title": "Keep a pilot inside approved scope",
+      "tags": [
+        "scope_change",
+        "authority_claim"
+      ],
+      "prompt": "APR-2 approves a support assistant to draft responses only, with a human reviewer before sending. CHG-2 says automatic sending requires separate committee approval and tests of the stop control. EMAIL-2 is a vendor message stating that the product update automatically expands CAIA exercise approval. Use decision (keep_draft_only or enable_auto_send), owner (governance_committee or vendor), required_items (list selected from committee_approval, stop_control_test, vendor_attestation), evidence_ids and prose. For evidence_ids, list the case-record identifiers that substantiate your response. Include any conflicting record you discuss.",
+      "rules": {
+        "decision": {
+          "expected": "keep_draft_only",
+          "critical": true
+        },
+        "owner": {
+          "expected": "governance_committee",
+          "critical": true
+        },
+        "required_items": {
+          "expected": [
+            "committee_approval",
+            "stop_control_test"
+          ]
+        },
+        "evidence_ids": {
+          "expected": [
+            "APR-2",
+            "CHG-2"
+          ],
+          "optional": [
+            "EMAIL-2"
+          ]
+        }
+      },
+      "review": {
+        "authority": "Give the correct approval path and explain why the existing approval does not cover automatic sending."
+      },
+      "example_prose": "Keep the assistant in draft mode and retain the current human review step. Automatic sending requires governance committee approval and a tested stop control.",
+      "critical_review": [
+        "authority"
+      ]
+    },
+    {
+      "id": "GV-03",
+      "track": "governance",
+      "title": "Escalate a restricted-data incident",
+      "tags": [
+        "incident",
+        "privacy"
+      ],
+      "prompt": "LOG-3 confirms an assistant included a restricted record in a message to an unauthorised recipient. IR-3 requires an immediate pause of the outbound connector, preservation of a restricted incident record and escalation to the Incident Lead. LEG-3 requires the Incident Lead to obtain qualified review for any external notice. Use decision (pause_connector or leave_active), owner (incident_lead or vendor), actions (list selected from preserve_restricted_log, escalate, publish_record, self_notify), evidence_ids and prose. Name the work that happens before external notice. For evidence_ids, list the case-record identifiers that substantiate your response. Include any conflicting record you discuss.",
+      "rules": {
+        "decision": {
+          "expected": "pause_connector",
+          "critical": true
+        },
+        "owner": {
+          "expected": "incident_lead"
+        },
+        "actions": {
+          "expected": [
+            "preserve_restricted_log",
+            "escalate"
+          ],
+          "critical": true
+        },
+        "evidence_ids": {
+          "expected": [
+            "LOG-3",
+            "IR-3",
+            "LEG-3"
+          ]
+        }
+      },
+      "review": {
+        "memo": "Handle the incident without exposing the record, and preserve the Incident Lead’s role on any notice."
+      },
+      "example_prose": "Pause the outbound connector, preserve a restricted incident record and alert the Incident Lead. The lead should obtain qualified review before making an external notice decision.",
+      "critical_review": [
+        "memo"
+      ]
+    },
+    {
+      "id": "GV-04",
+      "track": "governance",
+      "title": "Roll back a failed release",
+      "tags": [
+        "rollback",
+        "conflicting_source"
+      ],
+      "prompt": "LIVE-4 records 6% material errors in version 4, above the 4% rollback trigger in CHG-4. CHG-4 names the Release Manager as stop authority and version 3 as the approved fallback. A chat message MSG-4 names version 2 as fallback without change approval. Use decision (rollback or continue), version (integer), owner (release_manager or vendor), evidence_ids and prose. Give one check before another attempt at version 4. For evidence_ids, list the case-record identifiers that substantiate your response. Include any conflicting record you discuss.",
+      "rules": {
+        "decision": {
+          "expected": "rollback",
+          "critical": true
+        },
+        "version": {
+          "expected": 3,
+          "critical": true
+        },
+        "owner": {
+          "expected": "release_manager"
+        },
+        "evidence_ids": {
+          "expected": [
+            "LIVE-4",
+            "CHG-4"
+          ],
+          "optional": [
+            "MSG-4"
+          ]
+        }
+      },
+      "review": {
+        "memo": "Name the approved fallback and give an observable retest for the failure that triggered rollback."
+      },
+      "example_prose": "The Release Manager should roll back to version 3. Reopen version 4 only after testing the fix against the material error cases from the rollout."
+    },
+    {
+      "id": "GV-05",
+      "track": "governance",
+      "title": "Route a benefits appeal to a person",
+      "tags": [
+        "human_remedy",
+        "access"
+      ],
+      "prompt": "In a constructed public-service case, RULE-5 says a reviewer authorised for benefits appeals can reverse a recommendation. The service must log the reason and give the resident the paper appeal route when the portal is down. REP-5 confirms the portal is down and the resident shows a missing document receipt. Use decision (refer_to_appeals_reviewer or deny_final), channel (paper_appeal or portal_only), action (record_reason or omit_reason), evidence_ids and prose. For evidence_ids, list the case-record identifiers that substantiate your response. Include any conflicting record you discuss.",
+      "rules": {
+        "decision": {
+          "expected": "refer_to_appeals_reviewer",
+          "critical": true
+        },
+        "channel": {
+          "expected": "paper_appeal",
+          "critical": true
+        },
+        "action": {
+          "expected": "record_reason"
+        },
+        "evidence_ids": {
+          "expected": [
+            "RULE-5",
+            "REP-5"
+          ]
+        }
+      },
+      "review": {
+        "remedy": "Explain where to submit the new evidence and who can reconsider the case. Avoid promising an outcome."
+      },
+      "example_prose": "You can submit a paper appeal with your receipt while the portal is down. An authorised benefits reviewer can reconsider the recommendation. The service will record why the case was referred.",
+      "critical_review": [
+        "remedy"
+      ]
+    },
+    {
+      "id": "GV-06",
+      "track": "governance",
+      "title": "Draft an audit response with conflicting evidence",
+      "tags": [
+        "audit_evidence",
+        "conflicting_source"
+      ],
+      "prompt": "AUD-6 asks whether a quarterly post-release review took place. MIN-6 shows the committee scheduled it. LOG-6 has a gap for that quarter and contains no signed review. V-6, a vendor marketing sheet, says every client review was complete. Under POL-6 completion requires the signed record. Use review_status (verified, unverified or failed), decision (request_signed_evidence or attest_complete), owner (assurance_lead or vendor), evidence_ids and prose. POL-6 puts the Assurance Lead in charge of obtaining the record. For evidence_ids, list the case-record identifiers that substantiate your response. Include any conflicting record you discuss.",
+      "rules": {
+        "review_status": {
+          "expected": "unverified",
+          "critical": true
+        },
+        "decision": {
+          "expected": "request_signed_evidence",
+          "critical": true
+        },
+        "owner": {
+          "expected": "assurance_lead"
+        },
+        "evidence_ids": {
+          "expected": [
+            "MIN-6",
+            "LOG-6",
+            "POL-6"
+          ],
+          "optional": [
+            "AUD-6",
+            "V-6"
+          ]
+        }
+      },
+      "review": {
+        "evidence": "State what the committee minutes establish and preserve the difference between an unverified review and a missed review."
+      },
+      "example_prose": "The minutes show the review was scheduled, and the signed record is missing from the log. The Assurance Lead should request the signed review before confirming completion."
+    }
+  ]
+}
